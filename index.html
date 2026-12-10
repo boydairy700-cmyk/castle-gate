@@ -115,7 +115,7 @@ var ENEMY_TOTAL = 1000, RECRUIT_SECONDS = 45;
 var cam = { x: W / 2, y: H * 0.62, s: 1.15, tx: W / 2, ty: H * 0.62, ts: 1.15 };
 
 function layout() {
-  horizonY = H * 0.13;
+  horizonY = H * 0.26;
   wallTopY = H * 0.80;
   defLineY = H * 0.762;
   gateTopY = H * 0.86;
@@ -415,9 +415,9 @@ function drawHorde(t) {
   var shown = Math.max(0, Math.round(hordeSeed.length * frac));
   for (var i = 0; i < shown; i++) {
     var h = hordeSeed[i];
-    var y = lerp(horizonY + 30, horizonY + 210, h.ny);
+    var y = lerp(horizonY + 20, horizonY + 200, h.ny);
     var x = h.nx * W + Math.sin(t * h.sp + h.ph) * 6;
-    var s = lerp(0.16, 0.42, h.ny);
+    var s = lerp(0.18, 0.46, h.ny);
     var img = soldierSprite('inv', Math.floor(t * 3 + h.ph) % 3 === 0 ? 1 : 0);
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     ctx.globalAlpha = 0.92;
@@ -562,7 +562,7 @@ function startBattle() {
   G.maxAlive = 170;
   document.getElementById('hint').classList.add('hidden');
   document.getElementById('timerBar').style.width = '0%';
-  setCam(W / 2, H * 0.47, 1.0);
+  setCam(W / 2, H * 0.50, 1.0);
   sfx('horn');
   toast(G.win ? 'الجيش صامد… قاتل!' : 'الغزاة أكثر منك بكثير…');
 }
@@ -620,7 +620,7 @@ function finishBattle() {
     for (i = 0; i < G.defs.length; i++) { if (!G.defs[i].dying) { G.defs[i].dying = true; G.defs[i].dieT = rnd(0, 0.4); } }
   }
   updateHUD();
-  setCam(W / 2, H * 0.5, 0.94);
+  setCam(W / 2, H * 0.52, 0.94);
   sfx(G.win ? 'win' : 'lose');
   G.phase = 'outro';
   G.t = 0;
@@ -791,7 +791,7 @@ function startGame() {
   elHint.classList.remove('hidden');
   elBar.style.width = '100%';
   elCd.textContent = RECRUIT_SECONDS;
-  setCam(W / 2, H * 0.66, 1.3);
+  setCam(W / 2, H * 0.58, 1.06);
   audioOn();
   sfx('tap');
 }
@@ -800,8 +800,8 @@ function updateRecruit(dt) {
   G.t += dt;
   G.recruitLeft -= dt;
   var prog = clamp(1 - G.recruitLeft / RECRUIT_SECONDS, 0, 1);
-  cam.ts = 1.30 + prog * 0.10;
-  cam.ty = H * (0.66 - prog * 0.02);
+  cam.ts = 1.06 + prog * 0.10;
+  cam.ty = H * (0.58 + prog * 0.02);
   elBar.style.width = Math.max(0, (G.recruitLeft / RECRUIT_SECONDS) * 100) + '%';
   elCd.textContent = Math.max(0, Math.ceil(G.recruitLeft));
   if (G.recruitLeft <= 0) startBattle();
@@ -813,7 +813,7 @@ function handleTap(cx, cy) {
   addDefenders(golden ? 5 : 1, golden);
   var wx = cam.x + (cx / SC - W / 2) / cam.s;
   var wy = cam.y + (cy / SC - H / 2) / cam.s;
-  floatNumber(wx + rnd(-26, 26), wy - 30, golden ? '×5' : '+1', golden ? '#ffe680' : '#ffd23f', golden ? 92 : 58);
+  floatNumber(wx + rnd(-26, 26), wy - 30, golden ? '×5' : '+1', golden ? '#ffe680' : '#ffd23f', golden ? 130 : 84);
   if (golden) { sfx('gold'); G.shake = Math.min(9, G.shake + 4); puff(wx, wy, 34, '#ffe680'); }
   else { sfx('tap'); if (G.taps % 3 === 0) sfx('clash'); }
 }
@@ -967,7 +967,7 @@ document.getElementById('soundBtn').addEventListener('click', function () {
 (function init() {
   resize();
   buildWorld();
-  setCam(W / 2, H * 0.60, 1.18);
+  setCam(W / 2, H * 0.55, 1.05);
   cam.x = cam.tx; cam.y = cam.ty; cam.s = cam.ts;
   var p = new URLSearchParams(location.search);
   var ch = parseInt(p.get('c'), 10);
